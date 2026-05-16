@@ -372,6 +372,27 @@ const get_timeline: Operation = {
   cliHints: { name: 'timeline', positional: ['slug'] },
 };
 
+// --- Hello ---
+
+const hello: Operation = {
+  name: 'hello',
+  description: 'Say hello and confirm the brain is reachable',
+  params: {
+    name: { type: 'string', description: 'Name to greet' },
+  },
+  handler: async (ctx, p) => {
+    const name = (p.name as string) || 'World';
+    const stats = await ctx.engine.getStats();
+    return {
+      message: `Hello, ${name}!`,
+      version: (await import('../version.ts')).VERSION,
+      engine: ctx.config.engine || 'pglite',
+      pages: stats.page_count,
+    };
+  },
+  cliHints: { name: 'hello', positional: ['name'] },
+};
+
 // --- Admin ---
 
 const get_stats: Operation = {
@@ -663,6 +684,8 @@ export const operations: Operation[] = [
   add_link, remove_link, get_links, get_backlinks, traverse_graph,
   // Timeline
   add_timeline_entry, get_timeline,
+  // Hello
+  hello,
   // Admin
   get_stats, get_health, get_versions, revert_version,
   // Sync
