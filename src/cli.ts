@@ -212,6 +212,10 @@ function formatResult(opName: string, result: unknown): string {
         `Dead links: ${h.dead_links}`,
       ].join('\n') + '\n';
     }
+    case 'hello': {
+      const r = result as any;
+      return `${r.message} (gbrain v${r.version}, engine: ${r.engine}, pages: ${r.pages})\n`;
+    }
     case 'get_timeline': {
       const entries = result as any[];
       if (entries.length === 0) return 'No timeline entries.\n';
